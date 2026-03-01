@@ -28,8 +28,20 @@ template < class T > BiList< T > *rmfake(BiList< T > *h) noexcept
   return ret;
 }
 
-template < class T > BiList< T > *add(BiList< T > *h, const T &d);
-template < class T > BiList< T > *insert(BiList< T > *h, const T &d);
+template < class T > BiList< T > *add(BiList< T > *h, const T &d)
+{
+  BiList< T > mid = new BiList< T >{d, h, h->prev};
+  h->prev->next = mid;
+  h->prev = mid;
+  return mid;
+}
+template < class T > BiList< T > *insert(BiList< T > *h, const T &d)
+{
+  BiList< T > next = new BiList< T >{d, h->next, h};
+  h->next->prev = next;
+  h->next = next;
+  return next;
+}
 template < class T > BiList< T > *cut(BiList< T > *h) noexcept;
 template < class T > BiList< T > *erase(BiList< T > *h) noexcept;
 template < class T > BiList< T > *clear(BiList< T > *h, BiList< T > *e) noexcept;
