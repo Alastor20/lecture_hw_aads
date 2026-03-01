@@ -28,5 +28,12 @@ template < class T > BiList< T > *rmfake(BiList< T > *h) noexcept
   return ret;
 }
 
+template < class T > BiList< T > *add(BiList< T > *h, const T &d);
+template < class T > BiList< T > *insert(BiList< T > *h, const T &d);
+template < class T > BiList< T > *cut(BiList< T > *h) noexcept;
+template < class T > BiList< T > *erase(BiList< T > *h) noexcept;
+template < class T > BiList< T > *clear(BiList< T > *h, BiList< T > *e) noexcept;
+template < class T, class F > F traverse(F f, BiList< T > *h, BiList< T > *e);
+
 int main()
 {}
