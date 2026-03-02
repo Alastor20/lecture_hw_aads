@@ -62,7 +62,9 @@ template < class T > BiList< T > *clear(BiList< T > *h, BiList< T > *e) noexcept
   return h;
 }
 template < class T, class F > F traverse(F f, BiList< T > *h, BiList< T > *e)
-{}
-
-int main()
-{}
+{
+  for (; h != e; h = h->next) {
+    f(h->val);
+    return f;
+  }
+}
