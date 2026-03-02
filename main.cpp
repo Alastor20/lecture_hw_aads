@@ -42,10 +42,27 @@ template < class T > BiList< T > *insert(BiList< T > *h, const T &d)
   h->next = next;
   return next;
 }
-template < class T > BiList< T > *cut(BiList< T > *h) noexcept;
-template < class T > BiList< T > *erase(BiList< T > *h) noexcept;
-template < class T > BiList< T > *clear(BiList< T > *h, BiList< T > *e) noexcept;
-template < class T, class F > F traverse(F f, BiList< T > *h, BiList< T > *e);
+template < class T > BiList< T > *cut(BiList< T > *h) noexcept
+{
+  BiList< T > *ret = h->next;
+  ret->prev = h->prev;
+  h->prev->next = ret;
+  delete h;
+  return ret;
+}
+template < class T > BiList< T > *erase(BiList< T > *h) noexcept
+{
+  return h->next = cut(h->next);
+}
+template < class T > BiList< T > *clear(BiList< T > *h, BiList< T > *e) noexcept
+{
+  while (h != e) {
+    h = cut(h);
+  }
+  return h;
+}
+template < class T, class F > F traverse(F f, BiList< T > *h, BiList< T > *e)
+{}
 
 int main()
 {}
