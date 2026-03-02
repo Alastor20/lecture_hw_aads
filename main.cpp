@@ -1,5 +1,9 @@
 #include <cstddef>
 
+// FAKE
+// Неявный интерфейс для Т: T(), T(const T&)
+// Неявный интерфейс для F: operator(), F(const F&)
+
 template < class T > struct BiList
 {
   T val;
@@ -10,12 +14,12 @@ template < class T > struct BiList
 template < class T > BiList< T > *fake()
 {
   constexpr size_t s = sizeof(BiList< T >);
-  return static_cast< BiList< T > * >(::operator new(s));
+  return static_cast< BiList< T > * >(::operator new(s)); // T::T()
 }
 
 template < class T > BiList< T > *addfake(BiList< T > *h)
 {
-  BiList< T > *r = static_cast< BiList< T > * >(::operator new(sizeof(BiList< T > *)));
+  BiList< T > *r = static_cast< BiList< T > * >(::operator new(sizeof(BiList< T > *))); // T::T()
   r->next = h;
   r->prev = nullptr;
   return r;
@@ -30,14 +34,14 @@ template < class T > BiList< T > *rmfake(BiList< T > *h) noexcept
 
 template < class T > BiList< T > *add(BiList< T > *h, const T &d)
 {
-  BiList< T > mid = new BiList< T >{d, h, h->prev};
+  BiList< T > mid = new BiList< T >{d, h, h->prev}; // T::T(cont T&)
   h->prev->next = mid;
   h->prev = mid;
   return mid;
 }
 template < class T > BiList< T > *insert(BiList< T > *h, const T &d)
 {
-  BiList< T > next = new BiList< T >{d, h->next, h};
+  BiList< T > next = new BiList< T >{d, h->next, h}; // T::T(cont T&)
   h->next->prev = next;
   h->next = next;
   return next;
@@ -64,9 +68,9 @@ template < class T > BiList< T > *clear(BiList< T > *h, BiList< T > *e) noexcept
 template < class T, class F > F traverse(F f, BiList< T > *h, BiList< T > *e)
 {
   for (; h != e; h = h->next) {
-    f(h->val);
-    return f;
+    f(h->val); // F::operator()
   }
+  return f; // F::F(const F&)
 }
 
 template < class T > BiList< T > convert(T *arr, size_t size)
@@ -75,7 +79,7 @@ template < class T > BiList< T > convert(T *arr, size_t size)
   BiList< T > list = head;
   for (size_t i = 0; i < size; ++i) {
     try {
-      list = insert(list, arr[i]);
+      list = insert(list, arr[i]); // T::T(cont T&)
     } catch (...) {
       clear(head, nullptr);
       throw;
