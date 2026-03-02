@@ -68,3 +68,18 @@ template < class T, class F > F traverse(F f, BiList< T > *h, BiList< T > *e)
     return f;
   }
 }
+
+template < class T > BiList< T > convert(T *arr, size_t size)
+{
+  BiList< T > *head = fake< T >();
+  BiList< T > list = head;
+  for (size_t i = 0; i < size; ++i) {
+    try {
+      list = insert(list, arr[i]);
+    } catch (...) {
+      clear(head, nullptr);
+      throw;
+    }
+  }
+  return head;
+}
